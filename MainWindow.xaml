@@ -121,6 +121,9 @@
                 </StackPanel>
                 
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Navigation" 
+                           Style="{StaticResource ResponsiveButtonStyle}"
+                           Click="Navigation_Click"/>
                     <Button Content="Products" 
                            Style="{StaticResource ResponsiveButtonStyle}"
                            Click="Products_Click"/>

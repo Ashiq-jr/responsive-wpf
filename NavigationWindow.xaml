@@ -1,0 +1,280 @@
+<Window x:Class="ResponsiveWpfApp.NavigationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Navigation Window" 
+        Height="700" Width="1200"
+        MinHeight="500" MinWidth="800"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <!-- Sidebar Styles -->
+        <Style x:Key="SidebarStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FF2C3E50"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        
+        <!-- Menu Item Button Style -->
+        <Style x:Key="MenuItemStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FontSize" Value="{DynamicResource MediumFontSize}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                            VerticalAlignment="Center"
+                                            Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF34495E"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF1ABC9C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Sub Menu Item Style -->
+        <Style x:Key="SubMenuItemStyle" TargetType="Button" BasedOn="{StaticResource MenuItemStyle}">
+            <Setter Property="Padding" Value="40,8"/>
+            <Setter Property="FontSize" Value="{DynamicResource SmallFontSize}"/>
+            <Setter Property="Foreground" Value="#FFBDC3C7"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                            VerticalAlignment="Center"
+                                            Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF3A506B"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF1ABC9C"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Content Area Style -->
+        <Style x:Key="ContentAreaStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFF8F9FA"/>
+            <Setter Property="Padding" Value="{DynamicResource LargeMargin}"/>
+        </Style>
+        
+        <!-- Header Style -->
+        <Style x:Key="SidebarHeaderStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="{DynamicResource LargeFontSize}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="20,15"/>
+            <Setter Property="Background" Value="#FF1A252F"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+        </Style>
+        
+        <!-- Expand/Collapse Icon Style -->
+        <Style x:Key="ExpandIconStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Margin" Value="0,0,15,0"/>
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <!-- Side Navigation Bar -->
+        <Border Grid.Column="0" Style="{StaticResource SidebarStyle}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <!-- Header -->
+                    <TextBlock Text="Navigation Menu" Style="{StaticResource SidebarHeaderStyle}"/>
+                    
+                    <!-- Dashboard Section -->
+                    <Button x:Name="DashboardBtn" Content="📊 Dashboard" Style="{StaticResource MenuItemStyle}" Click="MenuItem_Click"/>
+                    
+                    <!-- User Management Section -->
+                    <Button x:Name="UserManagementBtn" Style="{StaticResource MenuItemStyle}" Click="ToggleSubMenu_Click">
+                        <Button.Content>
+                            <Grid>
+                                <TextBlock Text="👥 User Management" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="UserManagementIcon" Text="▶" Style="{StaticResource ExpandIconStyle}"/>
+                            </Grid>
+                        </Button.Content>
+                    </Button>
+                    <StackPanel x:Name="UserManagementSubMenu" Visibility="Collapsed">
+                        <Button Content="• View Users" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Add User" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Edit User" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• User Permissions" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                    </StackPanel>
+                    
+                    <!-- Products Section -->
+                    <Button x:Name="ProductsBtn" Style="{StaticResource MenuItemStyle}" Click="ToggleSubMenu_Click">
+                        <Button.Content>
+                            <Grid>
+                                <TextBlock Text="📦 Products" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="ProductsIcon" Text="▶" Style="{StaticResource ExpandIconStyle}"/>
+                            </Grid>
+                        </Button.Content>
+                    </Button>
+                    <StackPanel x:Name="ProductsSubMenu" Visibility="Collapsed">
+                        <Button Content="• Product List" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Add Product" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Categories" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Inventory" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Price Management" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                    </StackPanel>
+                    
+                    <!-- Reports Section -->
+                    <Button x:Name="ReportsBtn" Style="{StaticResource MenuItemStyle}" Click="ToggleSubMenu_Click">
+                        <Button.Content>
+                            <Grid>
+                                <TextBlock Text="📈 Reports" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="ReportsIcon" Text="▶" Style="{StaticResource ExpandIconStyle}"/>
+                            </Grid>
+                        </Button.Content>
+                    </Button>
+                    <StackPanel x:Name="ReportsSubMenu" Visibility="Collapsed">
+                        <Button Content="• Sales Reports" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• User Activity" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Financial Reports" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Export Data" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                    </StackPanel>
+                    
+                    <!-- Settings Section -->
+                    <Button x:Name="SettingsBtn" Style="{StaticResource MenuItemStyle}" Click="ToggleSubMenu_Click">
+                        <Button.Content>
+                            <Grid>
+                                <TextBlock Text="⚙️ Settings" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="SettingsIcon" Text="▶" Style="{StaticResource ExpandIconStyle}"/>
+                            </Grid>
+                        </Button.Content>
+                    </Button>
+                    <StackPanel x:Name="SettingsSubMenu" Visibility="Collapsed">
+                        <Button Content="• General Settings" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Security" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Notifications" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                        <Button Content="• Backup &amp; Restore" Style="{StaticResource SubMenuItemStyle}" Click="MenuItem_Click"/>
+                    </StackPanel>
+                    
+                    <!-- Help Section -->
+                    <Button x:Name="HelpBtn" Content="❓ Help &amp; Support" Style="{StaticResource MenuItemStyle}" Click="MenuItem_Click"/>
+                    
+                    <!-- Logout -->
+                    <Button x:Name="LogoutBtn" Content="🚪 Logout" Style="{StaticResource MenuItemStyle}" Click="MenuItem_Click"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+        
+        <!-- Main Content Area -->
+        <Border Grid.Column="1" Style="{StaticResource ContentAreaStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Content Header -->
+                <Border Grid.Row="0" Background="White" CornerRadius="8" Margin="0,0,0,15" Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                            <TextBlock x:Name="PageTitle" Text="Dashboard" Style="{StaticResource HeaderTextStyle}" Foreground="#FF2C3E50"/>
+                            <TextBlock x:Name="PageSubtitle" Text="Welcome to the navigation demo" Style="{StaticResource ResponsiveTextStyle}" Foreground="#FF7F8C8D"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Content="🔍 Search" Style="{StaticResource ResponsiveButtonStyle}" Margin="5"/>
+                            <Button Content="🔔 Notifications" Style="{StaticResource ResponsiveButtonStyle}" Margin="5"/>
+                            <Button Content="👤 Profile" Style="{StaticResource ResponsiveButtonStyle}" Margin="5"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                
+                <!-- Dynamic Content Area -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <Border Background="White" CornerRadius="8" Padding="30">
+                        <StackPanel x:Name="ContentArea">
+                            <!-- Default Dashboard Content -->
+                            <TextBlock Text="Dashboard Overview" Style="{StaticResource HeaderTextStyle}" Foreground="#FF2C3E50" Margin="0,0,0,20"/>
+                            
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <!-- Stats Cards -->
+                                <Border Grid.Column="0" Background="#FF3498DB" CornerRadius="8" Margin="5" Padding="20">
+                                    <StackPanel>
+                                        <TextBlock Text="👥" FontSize="30" HorizontalAlignment="Center" Foreground="White"/>
+                                        <TextBlock Text="Total Users" Style="{StaticResource ResponsiveTextStyle}" HorizontalAlignment="Center" Foreground="White"/>
+                                        <TextBlock Text="1,234" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White"/>
+                                    </StackPanel>
+                                </Border>
+                                
+                                <Border Grid.Column="1" Background="#FF2ECC71" CornerRadius="8" Margin="5" Padding="20">
+                                    <StackPanel>
+                                        <TextBlock Text="📦" FontSize="30" HorizontalAlignment="Center" Foreground="White"/>
+                                        <TextBlock Text="Products" Style="{StaticResource ResponsiveTextStyle}" HorizontalAlignment="Center" Foreground="White"/>
+                                        <TextBlock Text="567" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White"/>
+                                    </StackPanel>
+                                </Border>
+                                
+                                <Border Grid.Column="2" Background="#FFE74C3C" CornerRadius="8" Margin="5" Padding="20">
+                                    <StackPanel>
+                                        <TextBlock Text="📈" FontSize="30" HorizontalAlignment="Center" Foreground="White"/>
+                                        <TextBlock Text="Sales" Style="{StaticResource ResponsiveTextStyle}" HorizontalAlignment="Center" Foreground="White"/>
+                                        <TextBlock Text="$89,123" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                            
+                            <TextBlock Text="Recent Activity" Style="{StaticResource HeaderTextStyle}" Foreground="#FF2C3E50" Margin="0,30,0,15"/>
+                            
+                            <Border Background="#FFF8F9FA" CornerRadius="5" Padding="15" Margin="0,0,0,10">
+                                <TextBlock Text="• New user registered: john.doe@example.com" Style="{StaticResource ResponsiveTextStyle}"/>
+                            </Border>
+                            <Border Background="#FFF8F9FA" CornerRadius="5" Padding="15" Margin="0,0,0,10">
+                                <TextBlock Text="• Product updated: Wireless Headphones" Style="{StaticResource ResponsiveTextStyle}"/>
+                            </Border>
+                            <Border Background="#FFF8F9FA" CornerRadius="5" Padding="15" Margin="0,0,0,10">
+                                <TextBlock Text="• Sales report generated for Q4 2024" Style="{StaticResource ResponsiveTextStyle}"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -240,5 +240,11 @@ namespace ResponsiveWpfApp
             var productWindow = new ProductManagementWindow();
             productWindow.Show();
         }
+
+        private void Navigation_Click(object sender, RoutedEventArgs e)
+        {
+            var navigationWindow = new NavigationWindow();
+            navigationWindow.Show();
+        }
     }
 }
